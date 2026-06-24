@@ -1,0 +1,11 @@
+from github import Github
+
+GITHUB_TOKEN ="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"
+
+g=Github(GITHUB_TOKEN)
+
+def get_repo_info(repo_name):
+    repo = g.get_repo(repo_name)
+    file = repo.get_contents("README.md")
+    content = file.decoded_content.decode()
+    return content
